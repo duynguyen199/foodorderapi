@@ -19,7 +19,7 @@ const foodSchema = mongoose.Schema({
         type:String,
         required:true
     },
-    categoryID:{
+    category_id:{
         type:mongoose.SchemaTypes.ObjectId,
         ref:"category"
     }

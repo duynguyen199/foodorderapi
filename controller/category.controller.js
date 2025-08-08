@@ -11,5 +11,17 @@ module.exports={
     getCategories:async (req,res)=>{
         const categories = await categoryModel.find();
         return res.status(200).json(categories)
+    },
+    updateCategories:async(req,res)=>{
+        const id = req.params.id
+        const body = req.body
+        const updatedCategory = await categoryModel.findByIdAndUpdate(id,body,{new:true})
+        return res.status(200).json(updatedCategory)
+    },
+    deleteCategory:async(req,res)=>{
+        const id = req.params.id
+        await categoryModel.findByIdAndDelete(id)
+        return res.status(204).json({message:"Category deleted"})
     }
+
 }
